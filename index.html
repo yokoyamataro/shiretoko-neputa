@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>しれとこ斜里ねぷた｜公式サイト</title>
+<meta name="description" content="知床の夏の夜を焦がす扇ねぷた。友好都市・弘前から伝わったねぷたが、ヤーヤドーの掛け声とともに斜里の街を練り歩きます。第44回 2026年7月17日(金)・18日(土)開催。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* 夜の藍墨 */
+    --sumi:        #0b0d16;
+    --sumi-2:      #11131f;
+    --panel:       #161927;
+    --panel-line:  rgba(244,235,214,.10);
+    /* 和紙のあかり */
+    --washi:       #f3ead4;
+    --washi-mute:  #b3ab98;
+    --washi-faint: #7d776a;
+    /* 灯りのアンバー */
+    --lantern:     #ffb24a;
+    --lantern-hot: #ff8a36;
+    /* 武者絵の朱 */
+    --shu:         #e23b2c;
+    --shu-deep:    #b62a20;
+    /* 藍の差し色 */
+    --ai:          #5a7fb8;
+
+    --display: "Yuji Syuku", serif;
+    --mincho:  "Shippori Mincho B1", serif;
+    --gothic:  "Zen Kaku Gothic New", system-ui, sans-serif;
+
+    --maxw: 460px;        /* スマホ基準。PCは後から拡張 */
+    --pad: 22px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:var(--gothic);
+    background:var(--sumi);
+    color:var(--washi);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{ /* 夜の地色のムラ */
+    content:"";
+    position:fixed; inset:0; z-index:-2;
+    background:
+      radial-gradient(120% 70% at 50% -10%, #1a1f33 0%, transparent 55%),
+      radial-gradient(90% 60% at 50% 110%, #14110f 0%, transparent 50%),
+      var(--sumi);
+  }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 var(--pad); }
+
+  /* ============ ヘッダー ============ */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,13,22,.72);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--panel-line);
+  }
+  .bar{
+    max-width:var(--maxw); margin:0 auto; padding:12px var(--pad);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-family:var(--mincho); font-weight:800;
+    font-size:1.05rem; letter-spacing:.12em;
+    display:flex; align-items:center; gap:9px;
+  }
+  .brand .dot{
+    width:13px; height:13px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--lantern), var(--shu-deep));
+    box-shadow:0 0 12px var(--lantern-hot);
+    flex:0 0 auto;
+  }
+  .hamb{
+    width:42px; height:42px; border:1px solid var(--panel-line);
+    border-radius:10px; background:transparent; cursor:pointer;
+    display:flex; flex-direction:column; gap:5px; align-items:center; justify-content:center;
+  }
+  .hamb span{ width:18px; height:1.5px; background:var(--washi); transition:.25s; }
+  .hamb.open span:nth-child(1){ transform:translateY(6.5px) rotate(45deg); }
+  .hamb.open span:nth-child(2){ opacity:0; }
+  .hamb.open span:nth-child(3){ transform:translateY(-6.5px) rotate(-45deg); }
+
+  /* メニュー（オーバーレイ） */
+  nav.menu{
+    position:fixed; inset:0; z-index:49;
+    background:rgba(8,9,16,.97);
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 var(--pad);
+    transform:translateX(100%); transition:transform .38s cubic-bezier(.7,0,.2,1);
+  }
+  nav.menu.open{ transform:translateX(0); }
+  nav.menu a{
+    font-family:var(--mincho); font-size:1.5rem; font-weight:700;
+    padding:14px 0; letter-spacing:.08em;
+    border-bottom:1px solid var(--panel-line);
+    display:flex; align-items:baseline; gap:14px;
+  }
+  nav.menu a .num{ font-family:var(--display); color:var(--shu); font-size:.85rem; }
+  nav.menu .ig{
+    margin-top:26px; align-self:flex-start;
+    border:1px solid var(--panel-line); border-radius:999px;
+    padding:10px 18px; font-size:.95rem; font-family:var(--gothic);
+    display:flex; align-items:center; gap:9px;
+  }
+
+  /* ============ ヒーロー（公式ポスター） ============ */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:26px 0 50px;
+    background:radial-gradient(125% 55% at 50% 0%, rgba(255,138,54,.12), transparent 62%);
+  }
+  .hero-content{ position:relative; z-index:2; text-align:center; }
+  .poster{
+    margin:18px auto 6px; max-width:430px;
+    border-radius:12px; overflow:hidden;
+    border:1px solid rgba(255,178,74,.28);
+    box-shadow:0 20px 55px rgba(0,0,0,.6), 0 0 44px rgba(255,138,54,.14);
+  }
+  .poster img{ display:block; width:100%; height:auto; }
+  .eyebrow{
+    font-family:var(--gothic); font-size:.72rem; letter-spacing:.34em;
+    color:var(--lantern); text-transform:uppercase;
+    display:flex; align-items:center; justify-content:center; gap:10px; margin-top:6px;
+  }
+  .eyebrow::before{ content:""; width:26px; height:1px; background:var(--lantern); opacity:.7; }
+  .eyebrow::after{ content:""; width:26px; height:1px; background:var(--lantern); opacity:.7; }
+
+  .hero-stage{
+    position:relative; flex:1;
+    display:flex; align-items:center; justify-content:center;
+    margin:6px 0 4px;
+    min-height:360px;
+  }
+  .neputa{ width:min(86vw,330px); height:auto; filter:drop-shadow(0 0 40px rgba(255,138,54,.28)); }
+  .flicker{ animation:flick 4.5s ease-in-out infinite; transform-origin:center; }
+  @keyframes flick{
+    0%,100%{ opacity:1; } 45%{ opacity:.93; } 60%{ opacity:.99; } 72%{ opacity:.9; }
+  }
+
+  /* 縦書きの筆タイトル */
+  .hero-title{
+    position:absolute; top:50%; left:8px; transform:translateY(-50%);
+    writing-mode:vertical-rl; text-orientation:upright;
+    font-family:var(--display); font-weight:400;
+    font-size:clamp(2.5rem,13vw,3.6rem);
+    letter-spacing:.16em; line-height:1.05;
+    text-shadow:0 2px 24px rgba(0,0,0,.7);
+    z-index:3;
+  }
+  .hero-title .accent{ color:var(--shu); }
+
+  .hero-foot{ position:relative; z-index:3; text-align:center; margin-top:8px; }
+  .hero-mark{
+    font-family:var(--mincho); font-weight:800;
+    font-size:clamp(1.85rem,8.2vw,2.4rem); letter-spacing:.06em; line-height:1.25;
+    margin:14px 0 10px; text-shadow:0 2px 18px rgba(0,0,0,.7);
+  }
+  .hero-mark .accent{ color:var(--shu); }
+  .yaya{
+    font-family:var(--mincho); font-weight:700;
+    font-size:1.28rem; letter-spacing:.14em; color:var(--washi);
+  }
+  .yaya b{ color:var(--lantern); font-weight:700; }
+  .when{
+    margin-top:12px; font-family:var(--gothic);
+    color:var(--washi-mute); font-size:.92rem; letter-spacing:.08em;
+  }
+  .when strong{ color:var(--washi); font-weight:700; }
+
+  .cta-row{ display:flex; gap:11px; margin-top:22px; }
+  .btn{
+    flex:1; text-align:center; padding:15px 12px; border-radius:13px;
+    font-family:var(--gothic); font-weight:700; font-size:.98rem;
+    letter-spacing:.05em; transition:.2s; border:1px solid transparent;
+  }
+  .btn.primary{
+    background:linear-gradient(135deg,var(--lantern),var(--shu));
+    color:#1a0e08; box-shadow:0 8px 26px rgba(226,59,44,.32);
+  }
+  .btn.primary:active{ transform:translateY(1px); }
+  .btn.ghost{ border-color:var(--panel-line); color:var(--washi); background:rgba(255,255,255,.02); }
+
+  /* ============ 共通セクション ============ */
+  section{ padding:66px 0; position:relative; }
+  .sec-title{
+    font-family:var(--mincho); font-weight:800;
+    font-size:1.85rem; letter-spacing:.06em; line-height:1.3;
+    margin-bottom:26px;
+  }
+  .sec-title .en{
+    display:block; font-family:var(--gothic); font-weight:500;
+    font-size:.7rem; letter-spacing:.32em; color:var(--washi-faint);
+    margin-top:8px; text-transform:uppercase;
+  }
+  .lead{ color:var(--washi-mute); margin-bottom:18px; }
+  .divline{ height:1px; background:var(--panel-line); margin:0; }
+
+  /* ── 斜里ねぷたとは ── */
+  #about{ background:linear-gradient(180deg, transparent, rgba(20,17,15,.4)); }
+  .about-body p{ margin-bottom:18px; color:#d8cfba; }
+  .about-body p strong{ color:var(--lantern); font-weight:700; }
+  .pull{
+    font-family:var(--mincho); font-weight:700; font-size:1.25rem;
+    line-height:1.7; color:var(--washi);
+    border-left:3px solid var(--shu); padding:4px 0 4px 16px;
+    margin:30px 0;
+  }
+  .facts{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:30px; }
+  .fact{
+    background:var(--panel); border:1px solid var(--panel-line);
+    border-radius:14px; padding:16px 14px;
+  }
+  .fact .n{ font-family:var(--display); font-size:1.9rem; color:var(--lantern); line-height:1; }
+  .fact .n .u{ font-size:.85rem; font-family:var(--gothic); color:var(--washi-mute); margin-left:3px; }
+  .fact .l{ font-size:.78rem; color:var(--washi-faint); margin-top:7px; letter-spacing:.05em; }
+
+  /* ── スケジュール・マップ ── */
+  .day{
+    background:var(--panel); border:1px solid var(--panel-line);
+    border-radius:16px; padding:20px; margin-bottom:16px;
+    position:relative; overflow:hidden;
+  }
+  .day::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:4px;
+    background:linear-gradient(var(--lantern),var(--shu));
+  }
+  .day .dh{ display:flex; align-items:baseline; gap:12px; margin-bottom:14px; }
+  .day .dlabel{ font-family:var(--display); color:var(--shu); font-size:1.05rem; }
+  .day .ddate{ font-family:var(--mincho); font-weight:700; font-size:1.2rem; }
+  .day .dweek{ color:var(--washi-mute); font-size:.9rem; }
+  .timeline{ list-style:none; }
+  .timeline li{ display:flex; gap:14px; padding:9px 0; border-top:1px dashed var(--panel-line); }
+  .timeline li:first-child{ border-top:none; }
+  .timeline .t{ font-family:var(--gothic); font-weight:700; color:var(--lantern); font-size:.95rem; min-width:62px; }
+  .timeline .e{ color:#d8cfba; font-size:.95rem; }
+  .timeline .e small{ display:block; color:var(--washi-faint); font-size:.78rem; }
+
+  .map{
+    margin-top:22px; border:1px solid var(--panel-line); border-radius:16px;
+    overflow:hidden; background:var(--sumi-2);
+  }
+  .map .mhead{ padding:14px 16px; border-bottom:1px solid var(--panel-line); display:flex; justify-content:space-between; align-items:center; }
+  .map .mhead h3{ font-family:var(--mincho); font-size:1.05rem; }
+  .map .mhead span{ font-size:.76rem; color:var(--washi-faint); }
+  .route{ display:block; width:100%; height:auto; background:#0f1a18; }
+  .route-img{ display:block; width:100%; height:auto; }
+  .map .placeholder-note{
+    padding:12px 16px; font-size:.78rem; color:var(--washi-faint);
+    background:rgba(90,127,184,.08); border-top:1px solid var(--panel-line);
+  }
+
+  /* ── 運行団体 ── */
+  .groups{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:6px; }
+  .group{
+    background:var(--panel); border:1px solid var(--panel-line);
+    border-radius:14px; padding:15px 14px; position:relative;
+    display:flex; flex-direction:column;
+  }
+  .group .gnum{ font-family:var(--display); color:var(--shu); font-size:.82rem; opacity:.85; }
+  .group .gname{ font-family:var(--mincho); font-weight:700; font-size:.98rem; line-height:1.35; margin:4px 0 11px; }
+  .group .gtags{ margin-top:auto; display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
+  .group .gdays{ display:flex; flex-wrap:wrap; gap:5px; }
+  .group .gday{ font-size:.72rem; font-weight:700; padding:3px 10px; border-radius:999px; letter-spacing:.02em; }
+  .group .gday.d17{ background:var(--lantern); color:#1a0e08; }
+  .group .gday.d18{ background:var(--shu); color:#fff8ec; }
+  .group .gyears{ font-size:.74rem; color:var(--washi-faint); }
+  .group .gyears b{ color:var(--lantern); font-weight:700; font-family:var(--display); }
+  .groups-foot{ text-align:center; margin-top:20px; color:var(--washi-mute); font-size:.88rem; }
+  .groups-foot strong{ font-family:var(--display); color:var(--lantern); font-size:1.3rem; }
+
+  /* ── フッター ── */
+  footer.site{
+    background:var(--sumi-2); border-top:1px solid var(--panel-line);
+    padding:48px 0 36px; margin-top:30px;
+  }
+  .foot-brand{ font-family:var(--mincho); font-weight:800; font-size:1.4rem; letter-spacing:.1em; margin-bottom:6px; }
+  .foot-host{ color:var(--washi-mute); font-size:.9rem; margin-bottom:24px; }
+  .foot-info{ font-size:.88rem; color:var(--washi-mute); line-height:2; }
+  .foot-info dt{ color:var(--washi-faint); font-size:.74rem; letter-spacing:.06em; margin-top:14px; }
+  .foot-info dd a{ border-bottom:1px solid var(--panel-line); }
+  .ig-link{
+    display:inline-flex; align-items:center; gap:10px; margin-top:24px;
+    border:1px solid var(--panel-line); border-radius:999px; padding:11px 20px;
+    font-weight:700; font-size:.95rem;
+  }
+  .ig-link svg{ width:20px; height:20px; }
+  .ig-link:active{ background:rgba(255,255,255,.05); }
+  .copyright{ margin-top:30px; padding-top:20px; border-top:1px solid var(--panel-line); font-size:.74rem; color:var(--washi-faint); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; scroll-behavior:auto !important; }
+  }
+
+  /* PCは後から。最低限、広い画面で間延びしないよう中央寄せのみ */
+  @media (min-width:560px){
+    :root{ --maxw:480px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ ヘッダー ============ -->
+<header class="site">
+  <div class="bar">
+    <a href="#top" class="brand"><span class="dot"></span>しれとこ斜里ねぷた</a>
+    <button class="hamb" id="hamb" aria-label="メニュー" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="menu" id="menu">
+  <a href="#about"><span class="num">01</span>斜里ねぷたとは</a>
+  <a href="#schedule"><span class="num">02</span>スケジュール・マップ</a>
+  <a href="#groups"><span class="num">03</span>運行団体</a>
+  <a href="organizers.html" class="ig">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M12 4v16"/></svg>
+    運行関係者向け
+  </a>
+  <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="ig">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    Instagram
+  </a>
+</nav>
+
+<!-- ============ ヒーロー ============ -->
+<div id="top" class="hero">
+  <div class="wrap hero-content">
+    <p class="eyebrow">北海道三大あんどん祭り</p>
+    <h1 class="hero-mark">しれとこ<span class="accent">斜里ねぷた</span></h1>
+    <p class="yaya"><b>ヤーヤドー</b>、知床の夏を焦がす。</p>
+
+    <figure class="poster">
+      <img src="images/poster.jpg" alt="第44回 しれとこ斜里ねぷた 2026 公式ポスター（7月17日(金)・18日(土) 午後7時出陣）">
+    </figure>
+
+    <p class="when"><strong>2026年7月17日(金)・18日(土)</strong>　午後7時出陣<br>役場前広場ほか　目抜き通り約2.5km</p>
+    <div class="cta-row">
+      <a href="#schedule" class="btn primary">スケジュールを見る</a>
+      <a href="#about" class="btn ghost">斜里ねぷたとは</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 斜里ねぷたとは ============ -->
+<section id="about">
+  <div class="wrap">
+    <h2 class="sec-title">斜里ねぷたとは？<span class="en">About Shari Neputa</span></h2>
+
+    <div class="about-body">
+      <p>知床・斜里の短い夏の夜を、大小さまざまな<strong>扇ねぷた</strong>が練り歩きます。勇壮な武者絵に灯がともり、ねぷた囃子の大合奏と「ヤーヤドー」の掛け声が街を熱く包む——知床最大級の夏祭りです。</p>
+
+      <p class="pull">この祭りには、知床と津軽をむすぶ<br>二百年越しの物語があります。</p>
+
+      <p>今から二百年あまり前の<strong>1807年</strong>、江戸幕府は北辺の警備を津軽藩に命じました。斜里に渡った百余名の藩士のうち、厳しい寒さと栄養不足により、ひと冬で<strong>72名</strong>が命を落とします。この史実をもとに慰霊碑が建てられ、町民の手で慰霊が続けられてきました。</p>
+
+      <p>その縁から、<strong>1983年（昭和58年）</strong>に青森県弘前市と友好都市の盟約を結び、門外不出とされた「弘前ねぷた」が斜里へ伝授されました。以来、鎮魂の祈りを込めた祭りとして、年々その規模を広げています。</p>
+
+      <div class="facts">
+        <div class="fact"><div class="n">第44<span class="u">回</span></div><div class="l">2026年・今年の開催</div></div>
+        <div class="fact"><div class="n">1983<span class="u">年</span></div><div class="l">弘前市と友好都市</div></div>
+        <div class="fact"><div class="n">13<span class="u">基余り</span></div><div class="l">大小の扇ねぷた</div></div>
+        <div class="fact"><div class="n">約8<span class="u">m</span></div><div class="l">最大級の高さ</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divline"></div>
+
+<!-- ============ スケジュール・マップ ============ -->
+<section id="schedule">
+  <div class="wrap">
+    <h2 class="sec-title">令和８年度　運行スケジュール<span class="en">Schedule &amp; Map</span></h2>
+    <p class="lead">ねぷたの運行は2日間。日中は商店街で「しれとこ夏まつり」、道の駅しゃりでは友好都市・弘前の物産展も開かれます。</p>
+
+    <div class="day">
+      <div class="dh"><span class="dlabel">一日目</span><span class="ddate">7月17日</span><span class="dweek">（金）</span></div>
+      <ul class="timeline">
+        <li><span class="t">10:00</span><span class="e">第54回 津軽藩士殉難慰霊祭<small>斜里町民公園</small></span></li>
+        <li><span class="t">日中</span><span class="e">弘前物産展 / しれとこ夏まつり<small>道の駅しゃり・商店街一帯</small></span></li>
+        <li><span class="t">19:00</span><span class="e">ねぷた出陣<small>役場前広場より出発</small></span></li>
+      </ul>
+    </div>
+
+    <div class="day">
+      <div class="dh"><span class="dlabel">二日目</span><span class="ddate">7月18日</span><span class="dweek">（土）</span></div>
+      <ul class="timeline">
+        <li><span class="t">14:00</span><span class="e">第27回 ねぷたフェスティバル<small>道の駅しゃり</small></span></li>
+        <li><span class="t">19:00</span><span class="e">ねぷた運行<small>目抜き通り約2.5km</small></span></li>
+      </ul>
+    </div>
+
+    <p class="lead" style="margin-top:6px">弘前物産展は <strong style="color:var(--washi)">7月16日(木)・17日(金)・18日(土)</strong> に道の駅しゃりで開催されます。</p>
+
+    <div class="map">
+      <div class="mhead"><h3>運行経路</h3><span>役場前広場 発・午後7時出陣</span></div>
+      <a href="https://www.google.com/maps/search/?api=1&query=%E6%96%9C%E9%87%8C%E7%94%BA%E5%BD%B9%E5%A0%B4" target="_blank" rel="noopener" aria-label="Google マップで斜里町役場を表示">
+        <img class="route-img" src="images/routemap.jpg" alt="ねぷた運行経路図（役場前広場発・道の駅しゃり方面）">
+      </a>
+      <p class="placeholder-note">公式の運行経路図です。<a href="https://www.google.com/maps/search/?api=1&query=%E6%96%9C%E9%87%8C%E7%94%BA%E5%BD%B9%E5%A0%B4" target="_blank" rel="noopener">Google マップで見る（斜里町役場）</a> — 埋め込みに差し替えることもできます。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divline"></div>
+
+<!-- ============ 運行団体 ============ -->
+<section id="groups">
+  <div class="wrap">
+    <h2 class="sec-title">運行団体<span class="en">Participating Groups</span></h2>
+    <p class="lead">町内会・企業・学校など、さまざまな団体がそれぞれのねぷたを運行します。あなたの団体も、この灯りの仲間入りを。</p>
+
+    <div class="groups">
+      <div class="group"><div class="gnum">01</div><div class="gname">斜里青年会議所</div><div class="gtags"><div class="gdays"><span class="gday d17">7/17(金)</span><span class="gday d18">7/18(土)</span></div><span class="gyears"><b>41</b>年連続出陣</span></div></div>
+      <div class="group"><div class="gnum">02</div><div class="gname">斜里大谷幼稚園父母の会</div><div class="gtags"><div class="gdays"><span class="gday d17">7/17(金)</span></div><span class="gyears"><b>39</b>年連続出陣</span></div></div>
+      <div class="group"><div class="gnum">03</div><div class="gname">ホクレン</div><div class="gtags"><div class="gdays"><span class="gday d17">7/17(金)</span></div><span class="gyears"><b>38</b>年連続出陣</span></div></div>
+      <div class="group"><div class="gnum">04</div><div class="gname">ヤーヤ・ドーする会</div><div class="gtags"><div class="gdays"><span class="gday d17">7/17(金)</span><span class="gday d18">7/18(土)</span></div><span class="gyears"><b>38</b>年連続出陣</span></div></div>
+      <div class="group"><div class="gnum">05</div><div class="gname">斜里小学校ねぷた</div><div class="gtags"><div class="gdays"><span class="gday d17">7/17(金)</span><span class="gday d18">7/18(土)</span></div><span class="gyears"><b>37</b>年連続出陣</span></div></div>
+      <div class="group"><div class="gnum">06</div><div class="gname">朝日小こどもねぷた</div><div class="gtags"><div class="gdays"><span class="gday d17">7/17(金)</span><span class="gday d18">7/18(土)</span></div><span class="gyears"><b>36</b>年連続出陣</span></div></div>
+      <div class="group"><div class="gnum">07</div><div class="gname">ねぷた一家</div><div class="gtags"><div class="gdays"><span class="gday d17">7/17(金)</span><span class="gday d18">7/18(土)</span></div><span class="gyears"><b>34</b>年連続出陣</span></div></div>
+      <div class="group"><div class="gnum">08</div><div class="gname">斜里第一漁業協同組合</div><div class="gtags"><div class="gdays"><span class="gday d18">7/18(土)</span></div><span class="gyears"><b>22</b>年連続出陣</span></div></div>
+      <div class="group"><div class="gnum">09</div><div class="gname">郵便局</div><div class="gtags"><div class="gdays"><span class="gday d17">7/17(金)</span></div><span class="gyears"><b>9</b>年連続出陣</span></div></div>
+      <div class="group"><div class="gnum">10</div><div class="gname">げんきなきんぎょ</div><div class="gtags"><div class="gdays"><span class="gday d17">7/17(金)</span></div><span class="gyears"><b>3</b>年連続出陣</span></div></div>
+      <div class="group"><div class="gnum">11</div><div class="gname">うとろねぷた組</div><div class="gtags"><div class="gdays"><span class="gday d17">7/17(金)</span></div><span class="gyears"><b>2</b>年連続出陣</span></div></div>
+      <div class="group"><div class="gnum">保存会</div><div class="gname">知床大太鼓</div><div class="gtags"><div class="gdays"><span class="gday d17">7/17(金)</span><span class="gday d18">7/18(土)</span></div><span class="gyears"><b>29</b>年連続出陣</span></div></div>
+    </div>
+
+    <p class="groups-foot">全 <strong>12</strong> 団体・大小のねぷたが、知床の夜を彩ります。</p>
+  </div>
+</section>
+
+<!-- ============ フッター ============ -->
+<footer class="site">
+  <div class="wrap">
+    <p class="foot-brand">しれとこ斜里ねぷた</p>
+    <p class="foot-host">主催：友好都市 弘前ねぷた斜里保存会<br>協賛：しれとこ夏まつり実行委員会</p>
+
+    <dl class="foot-info">
+      <dt>お問い合わせ</dt>
+      <dd>斜里町役場　TEL：0152-23-3131</dd>
+      <dt>所在地</dt>
+      <dd>北海道斜里郡斜里町</dd>
+    </dl>
+
+    <p class="foot-note">運行関係者向けの最新情報は<a href="organizers.html">こちらのページ</a>をご確認ください。</p>
+
+    <a href="https://www.instagram.com/" target="_blank" rel="noopener" class="ig-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      Instagramで最新情報を見る
+    </a>
+
+    <p class="copyright">© <span id="yy"></span> 友好都市 弘前ねぷた斜里保存会　Shiretoko Shari Neputa</p>
+  </div>
+</footer>
+
+<script>
+  // メニュー開閉
+  const hamb = document.getElementById('hamb');
+  const menu = document.getElementById('menu');
+  function toggleMenu(open){
+    hamb.classList.toggle('open', open);
+    menu.classList.toggle('open', open);
+    hamb.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  hamb.addEventListener('click', ()=> toggleMenu(!menu.classList.contains('open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', ()=> {
+    if(a.getAttribute('href').startsWith('#')) toggleMenu(false);
+  }));
+
+  // 火の粉
+  const embers = document.getElementById('embers');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(embers && !reduce){
+    for(let i=0;i<16;i++){
+      const e = document.createElement('span');
+      e.className = 'ember';
+      e.style.left = Math.random()*100 + '%';
+      e.style.setProperty('--drift', (Math.random()*60-30)+'px');
+      const dur = 6 + Math.random()*7;
+      e.style.animationDuration = dur+'s';
+      e.style.animationDelay = (-Math.random()*dur)+'s';
+      const s = 2 + Math.random()*3;
+      e.style.width = e.style.height = s+'px';
+      embers.appendChild(e);
+    }
+  }
+
+  // 年号
+  document.getElementById('yy').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

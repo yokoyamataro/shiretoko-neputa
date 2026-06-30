@@ -1,0 +1,14 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# editor
+.vscode/
+.idea/
+
+# misc
+*.log
+node_modules/
+
+# 内部資料（公開しない）
+Rijikai_*.pdf

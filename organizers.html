@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>運行関係者向け | しれとこ斜里ねぷた</title>
+<meta name="description" content="斜里ねぷたの運行関係者向けページ。スタッフ連絡先、集合場所、注意事項などを掲載しています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sumi:#0b0d16; --panel:#161927; --panel-line:rgba(244,235,214,.10);
+    --washi:#f3ead4; --washi-faint:#7d776a; --lantern:#ffb24a; --shu:#e23b2c;
+    --display:"Yuji Syuku", serif; --mincho:"Shippori Mincho B1", serif; --gothic:"Zen Kaku Gothic New", system-ui, sans-serif;
+    --maxw:460px; --pad:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:var(--gothic);background:var(--sumi);color:var(--washi);line-height:1.85;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 var(--pad);}
+  header.site{padding:18px 0;}
+  .brand{font-family:var(--mincho);font-weight:800;font-size:1.05rem;letter-spacing:.12em;display:inline-flex;align-items:center;gap:9px;}
+  .brand .dot{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--lantern),var(--shu-deep));}
+  .back{display:inline-flex;align-items:center;gap:8px;color:var(--washi-mute);font-size:.95rem;}
+  .back:hover{color:var(--lantern);}
+  section{padding:40px 0;}
+  .sec-eyebrow{font-family:var(--display);font-size:.9rem;color:var(--shu);letter-spacing:.1em;margin-bottom:6px;}
+  .sec-title{font-family:var(--mincho);font-weight:800;font-size:1.85rem;letter-spacing:.06em;line-height:1.3;margin-bottom:14px;}
+  .lead{color:var(--washi-faint);margin-bottom:22px;}
+  .panel{background:var(--panel);border:1px solid var(--panel-line);border-radius:18px;padding:18px;}
+  .panel h3{font-family:var(--mincho);font-size:1.05rem;margin-bottom:12px;}
+  .panel ul{list-style:none;padding-left:0;}
+  .panel li{margin-bottom:12px;font-size:.98rem;color:#e7dfc8;}
+  .panel li strong{color:var(--lantern);}
+  .note{margin-top:18px;font-size:.82rem;color:var(--washi-faint);line-height:1.7;}
+  .footer{padding:30px 0 24px;border-top:1px solid var(--panel-line);font-size:.86rem;color:var(--washi-faint);}
+  .footer a{color:var(--lantern);}
+  @media (min-width:560px){:root{--maxw:520px;}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a href="index.html" class="back">← ホームに戻る</a>
+  </div>
+</header>
+<main class="wrap">
+  <section>
+    <p class="sec-eyebrow">運行関係者専用</p>
+    <h1 class="sec-title">運行関係者向けページ</h1>
+    <p class="lead">このページは、ねぷた運行に関わるスタッフ・関係者向けの基本情報をまとめています。最新情報や当日の集合場所は必ず主催者からの連絡でご確認ください。</p>
+
+    <div class="panel">
+      <h3>主な項目</h3>
+      <ul>
+        <li><strong>開催日</strong>：2026年7月17日(金)・18日(土)</li>
+        <li><strong>集合時間</strong>：各団体へ個別連絡</li>
+        <li><strong>集合場所</strong>：斜里町役場前広場 ほか</li>
+        <li><strong>運行経路</strong>：役場前広場 発、目抜き通り 約2.5km</li>
+        <li><strong>緊急連絡</strong>：主催者の指示に従ってください</li>
+      </ul>
+      <p class="note">※ このページは運行関係者向けの案内です。一般のお客様向けの問い合わせはホームページのご案内をご覧ください。</p>
+    </div>
+
+    <div class="panel" style="margin-top:18px;">
+      <h3>備考</h3>
+      <ul>
+        <li>雨天時の対応は主催者から別途連絡します。</li>
+        <li>安全確保のため、交通規制情報と誘導指示を必ず確認してください。</li>
+        <li>参加団体の受付・点呼は本部テントにて実施します。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer">
+  <p>このページはスタッフ専用の情報案内用ページです。詳細は主催者にご確認ください。</p>
+</footer>
+</body>
+</html>
